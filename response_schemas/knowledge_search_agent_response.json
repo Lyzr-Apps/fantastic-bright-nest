@@ -1,0 +1,68 @@
+{
+  "agent_name": "Knowledge Search Agent",
+  "agent_id": "6971ffcc1d92f5e2dd22cf8b",
+  "agent_purpose": "research",
+  "description": "Searches PDF knowledge base and returns comprehensive answers with source citations, confidence scores, and follow-up suggestions",
+  "response_schema": {
+    "status": "string",
+    "result": {
+      "answer": "string",
+      "sources": [
+        "any"
+      ],
+      "confidence": "number",
+      "context_maintained": "boolean",
+      "follow_up_suggestions": [
+        "string"
+      ]
+    },
+    "metadata": {
+      "agent_name": "string",
+      "timestamp": "string",
+      "documents_searched": "number",
+      "chunks_retrieved": "number"
+    }
+  },
+  "example_response": {
+    "status": "success",
+    "result": {
+      "answer": "I could not find specific information about 'key findings about machine learning applications' in the uploaded document. The available document is a visual style guide for the Lyzr brand, detailing logo usage, color palettes, typography, layout principles, and brand elements, but it does not cover technical topics such as machine learning or its applications.",
+      "sources": [],
+      "confidence": 0.0,
+      "context_maintained": true,
+      "follow_up_suggestions": [
+        "Try rephrasing your question to focus on design or branding topics covered in the Lyzr Visual Style Guide",
+        "Upload relevant documents that discuss machine learning applications for more detailed information"
+      ]
+    },
+    "metadata": {
+      "agent_name": "Knowledge Search Agent",
+      "timestamp": "2024-06-13T09:15:24Z",
+      "documents_searched": 1,
+      "chunks_retrieved": 3
+    }
+  },
+  "is_actual_tested": true,
+  "test_timestamp": "2026-01-22T10:46:32.551652",
+  "test_message_used": "Research a sample topic for testing",
+  "actual_test_response": {
+    "status": "success",
+    "result": {
+      "answer": "I could not find specific information about 'key findings about machine learning applications' in the uploaded document. The available document is a visual style guide for the Lyzr brand, detailing logo usage, color palettes, typography, layout principles, and brand elements, but it does not cover technical topics such as machine learning or its applications.",
+      "sources": [],
+      "confidence": 0.0,
+      "context_maintained": true,
+      "follow_up_suggestions": [
+        "Try rephrasing your question to focus on design or branding topics covered in the Lyzr Visual Style Guide",
+        "Upload relevant documents that discuss machine learning applications for more detailed information"
+      ]
+    },
+    "metadata": {
+      "agent_name": "Knowledge Search Agent",
+      "timestamp": "2024-06-13T09:15:24Z",
+      "documents_searched": 1,
+      "chunks_retrieved": 3
+    }
+  },
+  "test_passed": true
+}

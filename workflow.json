@@ -1,0 +1,80 @@
+{
+  "workflow": {
+    "name": "Knowledge Search Assistant",
+    "description": "Single-agent PDF document search application using RAG",
+    "pattern": "single_agent",
+    "nodes": [
+      {
+        "id": "user_input",
+        "type": "Input",
+        "label": "User Query",
+        "nodeCategory": "input",
+        "position": {
+          "x": 100,
+          "y": 200
+        }
+      },
+      {
+        "id": "knowledge_search_agent",
+        "type": "Agent",
+        "label": "Knowledge Search Agent",
+        "nodeCategory": "agent",
+        "agent_id": "6971ffcc1d92f5e2dd22cf8b",
+        "position": {
+          "x": 400,
+          "y": 200
+        }
+      },
+      {
+        "id": "response_output",
+        "type": "Output",
+        "label": "Search Results",
+        "nodeCategory": "end",
+        "position": {
+          "x": 700,
+          "y": 200
+        }
+      }
+    ],
+    "edges": [
+      {
+        "source": "user_input",
+        "target": "knowledge_search_agent"
+      },
+      {
+        "source": "knowledge_search_agent",
+        "target": "response_output"
+      }
+    ]
+  },
+  "agents": [
+    {
+      "agent_id": "6971ffcc1d92f5e2dd22cf8b",
+      "name": "Knowledge Search Agent",
+      "type": "single",
+      "description": "Searches uploaded PDF documents using RAG to find relevant information, synthesizes comprehensive answers with source citations, and maintains conversation context for follow-up queries",
+      "provider": "OpenAI",
+      "model": "gpt-4.1",
+      "temperature": 0.3,
+      "top_p": 1,
+      "has_knowledge_base": true,
+      "rag_id": "6971ffb7b562a35a07038837",
+      "rag_name": "pdfknowledgebaseru1x",
+      "trigger": "Search button on Chat Interface"
+    }
+  ],
+  "knowledge_bases": [
+    {
+      "rag_id": "6971ffb7b562a35a07038837",
+      "name": "PDF Knowledge Base",
+      "collection_name": "pdfknowledgebaseru1x",
+      "description": "Vector database storing uploaded PDF documents for retrieval-augmented generation"
+    }
+  ],
+  "metadata": {
+    "created_at": "2026-01-22T00:00:00Z",
+    "total_agents": 1,
+    "total_knowledge_bases": 1,
+    "workflow_type": "single_agent"
+  }
+}
